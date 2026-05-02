@@ -28,6 +28,11 @@ function App() {
       .split(/[.?!]+/)
       .filter((sentence) => sentence.trim().length > 0).length;
   };
+
+  const pluralize = (count, singular, plural) => {
+    return count === 1 ? singular : plural;
+  };
+
   const pasteText = async () => {
     try {
       const clipboardText = await navigator.clipboard.readText();
@@ -39,8 +44,8 @@ function App() {
   };
   const summurizeText = async () => {
     if (!text) {
-      setError("PLease enter some text to summurize")
-      return
+      setError("PLease enter some text to summurize");
+      return;
     }
     if (text.trim.length < 50) {
       setError(
@@ -93,7 +98,7 @@ function App() {
       <div className="min-h-screen bg-linear-to-br from-purple-100 via-blue-100 to-pink-100">
         <div className="container mx-auto px-4 py-12 ">
           <div className="text-center mb-12 ">
-            <h1 className="text-6xl font-bold mb-4 bg-linear-to-r text-transparent flex item-center bg-clip-text from-purple-600 to-blue-600 justify-center gap-3 ">
+            <h1 className="text-6xl max-sm:text-2xl font-bold mb-4 bg-linear-to-r text-transparent flex item-center bg-clip-text from-purple-600 to-blue-600 justify-center gap-3 ">
               <IoSparkles className="text-purple-600" /> AI Text Summarizer
             </h1>
             <p className="text-xl text-black/70 font-medium">
@@ -110,9 +115,15 @@ function App() {
                       className="tooltip"
                       data-tim={`${text.length} characters`}
                     >
-                      <div className="badge badge-lg badge-ghost gap-2">
-                        {countWords(text)} words ○ {countSentencies(text)}{" "}
-                        sentences
+                      <div className="badge badge-sm sm:badge-lg badge-ghost gap-2">
+                        {countWords(text)}{" "}
+                        {pluralize(countWords(text), "word", "words")} ○{" "}
+                        {countSentencies(text)}{" "}
+                        {pluralize(
+                          countSentencies(text),
+                          "sentence",
+                          "sentencies",
+                        )}
                       </div>
                     </div>
                     <button
@@ -168,20 +179,20 @@ function App() {
               {summary && (
                 <div>
                   <div className="flex justify-between items-center mb-4">
-                    <div className="flex items-center gap-3">
+                    <div className="flex max-sm:flex-col items-center gap-3">
                       <h2 className="text-2xl font-bold">✅ Summary</h2>
                       <div
                         className="tooltip"
                         data-tim={`${text.length} characters`}
                       >
-                        <div className="badge badge-lg badge-ghost gap-2">
-                          {countWords(text)} words ○ {countSentencies(text)}{" "}
-                          sentences
+                        <div className="badge badge-sm sm:badge-lg badge-ghost gap-2">
+                          {countWords(summary)} words ○{" "}
+                          {countSentencies(summary)} sentences
                         </div>
                       </div>
                     </div>
                     <button
-                      className="btn btn-success gap-2"
+                      className="btn btn-success max-sm:btn-sm gap-2"
                       onClick={copyText}
                     >
                       {copied ? (
@@ -196,7 +207,9 @@ function App() {
                     </button>
                   </div>
                   <div className="alert alert-success">
-                    <p className="text-lg w-full leading-relaxed whitespace-pre-wrap">{summary}</p>
+                    <p className="text-lg w-full leading-relaxed whitespace-pre-wrap">
+                      {summary}
+                    </p>
                   </div>
                 </div>
               )}
